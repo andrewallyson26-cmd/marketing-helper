@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title>Marketing Helper - Plataforma para Alunos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f9;
+        }
+
+        header {
+            background: #1e88e5;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #1565c0;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav button {
+            margin: 5px;
+            padding: 10px 15px;
+            border: none;
+            background: white;
+            color: #1565c0;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        nav button:hover {
+            background: #e3f2fd;
+        }
+
+        section {
+            display: none;
+            padding: 20px;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button.action {
+            background: #1e88e5;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button.action:hover {
+            background: #1565c0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #1e88e5;
+            color: white;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>📚 Marketing Helper</h1>
+        <p>Plataforma de apoio para estudantes de Marketing</p>
+    </header>
+
+    <nav>
+        <button onclick="mostrarSecao(&#39;resumos&#39;)">Resumos</button>
+        <button onclick="mostrarSecao(&#39;quiz&#39;)">Quiz</button>
+        <button onclick="mostrarSecao(&#39;roi&#39;)">Calculadora ROI</button>
+        <button onclick="mostrarSecao(&#39;anotacoes&#39;)">Anotações</button>
+    </nav>
+
+    <!-- RESUMOS -->
+    <section id="resumos" class="">
+        <h2>📖 Conceitos de Marketing</h2>
+
+        <div class="card">
+            <h3>Funil de Marketing</h3>
+            <p>Topo (Atração), Meio (Consideração) e Fundo (Conversão).</p>
+        </div>
+
+        <div class="card">
+            <h3>4 Ps do Marketing</h3>
+            <p>Produto, Preço, Praça e Promoção.</p>
+        </div>
+
+        <div class="card">
+            <h3>ROI</h3>
+            <p>Retorno sobre Investimento: mede a lucratividade de uma campanha.</p>
+        </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="active">
+        <h2>🧠 Quiz de Marketing</h2>
+        <div class="card">
+            <p>O que significa ROI?</p>
+            <button class="action" onclick="responderQuiz(true)">Return on Investment</button>
+            <button class="action" onclick="responderQuiz(false)">Rate of Influence</button>
+            <p id="resultadoQuiz"></p>
+        </div>
+    </section>
+
+    <!-- CALCULADORA ROI -->
+    <section id="roi">
+        <h2>📊 Calculadora de ROI</h2>
+        <div class="card">
+            <label>Investimento (R$):</label>
+            <input type="number" id="investimento">
+
+            <label>Retorno (R$):</label>
+            <input type="number" id="retorno">
+
+            <button class="action" onclick="calcularROI()">Calcular ROI</button>
+
+            <h3 id="resultadoROI"></h3>
+        </div>
+    </section>
+
+    <!-- ANOTAÇÕES -->
+    <section id="anotacoes">
+        <h2>📝 Minhas Anotações</h2>
+        <div class="card">
+            <textarea id="textoAnotacao" rows="5" placeholder="Escreva suas anotações aqui..."></textarea>
+            <button class="action" onclick="salvarAnotacao()">Salvar</button>
+            <h3>Anotações Salvas:</h3>
+            <p id="listaAnotacoes"></p>
+        </div>
+    </section>
+
+    <footer>
+        Desenvolvido para estudantes de Marketing 🚀
+    </footer>
+
+    <script>
+        function mostrarSecao(id) {
+            document.querySelectorAll("section").forEach(sec => {
+                sec.classList.remove("active");
+            });
+            document.getElementById(id).classList.add("active");
+        }
+
+        function responderQuiz(correto) {
+            const resultado = document.getElementById("resultadoQuiz");
+            if (correto) {
+                resultado.innerHTML = "✅ Correto! Muito bem!";
+                resultado.style.color = "green";
+            } else {
+                resultado.innerHTML = "❌ Incorreto. Tente novamente.";
+                resultado.style.color = "red";
+            }
+        }
+
+        function calcularROI() {
+            const investimento = parseFloat(document.getElementById("investimento").value);
+            const retorno = parseFloat(document.getElementById("retorno").value);
+
+            if (!investimento || !retorno) {
+                alert("Preencha todos os campos!");
+                return;
+            }
+
+            const roi = ((retorno - investimento) / investimento) * 100;
+            document.getElementById("resultadoROI").innerText =
+                "ROI: " + roi.toFixed(2) + "%";
+        }
+
+        function salvarAnotacao() {
+            const texto = document.getElementById("textoAnotacao").value;
+            if (texto.trim() === "") return;
+
+            let anotacoes = localStorage.getItem("anotacoes") || "";
+            anotacoes += "<br>• " + texto;
+            localStorage.setItem("anotacoes", anotacoes);
+
+            document.getElementById("listaAnotacoes").innerHTML = anotacoes;
+            document.getElementById("textoAnotacao").value = "";
+        }
+
+        window.onload = function () {
+            document.getElementById("listaAnotacoes").innerHTML =
+                localStorage.getItem("anotacoes") || "";
+        }
+    </script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+</body></html>
